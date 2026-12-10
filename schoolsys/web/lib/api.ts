@@ -21,7 +21,8 @@ export type Work = { id: number; learner: string; answer: string; feedback: stri
 
 export async function api<T = void>(path: string, body?: object): Promise<T> {
   const token = sessionStorage.getItem("token");
-  const res = await fetch(`/api/${path}`, {
+  const endpoint = path.replace(/^\/+|\/+$/g, "");
+  const res = await fetch(`/api/${endpoint}/`, {
     method: body ? "POST" : "GET",
     headers: {
       "Content-Type": "application/json",
