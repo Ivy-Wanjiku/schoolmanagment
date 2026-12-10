@@ -4,8 +4,18 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 DEBUG = os.getenv("DEBUG", "0") == "1"
 SECRET_KEY = os.getenv("SECRET_KEY") or ("dev-only-key" if DEBUG else None)
-ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+ALLOWED_HOSTS = [
+    "localhost",
+    "127.0.0.1",
+    "192.168.100.170",
+    ".vercel.app",
+]
 
+CSRF_TRUSTED_ORIGINS = [
+    "https://*.vercel.app",
+    "http://192.168.100.170:3000",
+    "http://localhost:3000",
+]
 INSTALLED_APPS = [
     "django.contrib.auth", "django.contrib.contenttypes", "django.contrib.sessions",
     "django.contrib.messages", "django.contrib.admin", "django.contrib.staticfiles",
