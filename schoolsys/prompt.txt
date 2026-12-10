@@ -1,0 +1,101 @@
+You are finishing a school management system for a PRIMARY SCHOOL in Kenya.
+Work through ALL the phases below in order, without stopping between them.
+Check each phase before starting the next. Report only at the very end.
+
+EXISTING PROJECT (inspect it first, and build on it, do not start over)
+- Backend: Django + Django REST Framework in this folder (app: `school`).
+  It already has users with roles (admin, teacher, parent, learner), classrooms,
+  learners, assignments, submissions with feedback, exam results, a money
+  ledger (fees / pocket / savings), M-Pesa STK push and callback, and bank
+  payments confirmed by the bursar. Run its tests first and keep them passing.
+- Frontend: Next.js (App Router) + TypeScript in `web/`.
+  The home page (/), /login and /dashboard already exist in the navy/teal palette.
+- Settings: the backend needs `DEBUG=1` and `python manage.py migrate` for
+  local runs. Add a clear .env.example and a README for this.
+
+DESIGN RULES (apply to every page)
+- Professional, calm and trustworthy, like a modern school or bank portal.
+  No gradients, glass, neon or playful effects.
+- Palette: navy #14213D (header, headings, primary buttons), deep teal #0F766E
+  (accents, links), warm gold #C9A227 (small highlights only), background
+  #F7F8FA, white cards with a 1px #E3E6EB border, text #1F2933, muted #5B6673,
+  success #1E7B4F, error #B42318. Inter or system font, 8px max radius.
+- Mobile-first: most parents use cheap Android phones on slow data. Everything
+  must work at 375px width. WCAG AA contrast, visible focus outlines, tap
+  targets of at least 44px, loading and error states everywhere, and never show
+  raw server errors to users.
+- All school details (name, logo, motto, contacts, colours) come from one
+  config file, `web/config/school.ts`.
+
+PHASE 1: LANDING PAGE (polish first)
+- Header with school name/logo and links to About, Contact and "Log in".
+- Hero with the motto, a "Log in" button and "Enquire about admission".
+- Cards explaining the portal for Learners, Parents and Teachers.
+- About, Contact (phone, email, address, map placeholder) and footer.
+- An admission enquiry form (name, phone, child's age and grade) saved to the
+  backend and visible to the admin. Add rate limiting and spam protection.
+- Page title, description, favicon and a 404 page.
+
+PHASE 2: LOGIN AND ACCOUNTS
+- One login page for every role, redirecting to that role's dashboard.
+- Replace token storage in sessionStorage with an httpOnly cookie session,
+  with CSRF protection and login rate limiting. Logout clears the session.
+- Admins create accounts: teachers, parents, learners (link learners to parents
+  and classes). Admin screens in the web app, not only Django admin.
+- "Change password" for everyone. Admin can reset a password.
+
+PHASE 3: ASSIGNMENTS
+- Teachers post assignments for their classes, see who submitted, mark and
+  give feedback.
+- Learners see due work, submit and edit until marked, and read feedback.
+- Parents see each child's assignments, submitted/missing status and feedback.
+- Overdue and "due soon" labels.
+
+PHASE 4: EXAMS AND RESULTS
+- Teachers enter marks per learner, per subject, per exam, for their own class.
+- Learners see their results; parents see each child's results by term with
+  class average, grade and a simple trend. Printable report card page.
+
+PHASE 5: MONEY
+- Fees: admin sets fee structure per term and charges classes; parents see the
+  balance owed and payment history.
+- Parents pay fees or top up pocket money by M-Pesa (Daraja STK push, sandbox
+  by default) or bank reference. The bursar confirms bank payments from a
+  screen. Show clear pending / completed / failed states, and a printable receipt.
+- Pocket money: parents top up; admin or canteen records spending. Learners see
+  their balance and history.
+- Savings: learners move pocket money into savings. Only a parent can release
+  savings back. Optional savings goal with a progress bar.
+- Keep the ledger rule: balances are the sum of ledger entries and are never
+  edited by hand. Credit each payment exactly once. Verify M-Pesa callbacks
+  (secret in the URL, amount check, query Safaricom). Add a scheduled job that
+  rechecks payments whose callback never arrived.
+
+PHASE 6: ANNOUNCEMENTS
+- Admin and teachers post notices (to the whole school or one class). Parents
+  and learners see them on their dashboard.
+
+PHASE 7: HARDENING AND DELIVERY
+- Authorisation is enforced ON THE SERVER: parents see only their own children,
+  teachers only their own classes, learners only themselves, and only the
+  bursar or admin touches money controls. Add automated tests for every one of
+  these rules and for all payment flows (double callbacks, wrong amounts,
+  overdraft attempts).
+- Settings read from environment variables, PostgreSQL ready, secure cookies
+  and HTTPS settings in production, no secrets in code, `seed_demo` only runs
+  with DEBUG.
+- Docker Compose for local development, a deployment guide, README and
+  .env.example.
+
+HOW TO WORK AND WHAT TO CHECK
+- After each phase: run the backend tests and `npm run build`, then OPEN the
+  pages in a real browser and take screenshots at 375px and 1280px wide.
+  Fix anything that looks broken or is unreadable before moving on.
+- Test every role by logging in as the demo users (teacher, parent, learner,
+  admin) and doing the real flows end to end.
+- Do not change the school name or contacts to made-up values without marking
+  them clearly as placeholders in the config file.
+- At the end, give me: what you built per phase, how to run it, the list of
+  demo logins, anything you could not finish or could not test (for example,
+  live M-Pesa needs real Safaricom credentials), and what I must configure
+  before going live.

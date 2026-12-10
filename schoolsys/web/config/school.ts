@@ -1,0 +1,26 @@
+export const school = {
+  // [Replace with school text] and approved school contacts before launch.
+  name: "Shule Connect",
+  shortName: "Shule Connect",
+  tagline: "Parents, teachers and learners, connected.",
+  logo: "",
+  motto: "Learning today, leading tomorrow.",
+  copyPlaceholder: "School information will be added here.",
+  phone: "+254 700 000 000",
+  email: "office@school.example",
+  address: "Nairobi County, Kenya",
+  colors: {
+    navy: "#14213D",
+    teal: "#0F766E",
+    gold: "#C9A227",
+    background: "#F7F8FA",
+    tealTint: "#E6F4F1",
+    navyTint: "#EEF1F7",
+    card: "#FFFFFF",
+    border: "#E3E6EB",
+    text: "#1F2933",
+    muted: "#5B6673",
+    success: "#1E7B4F",
+    error: "#B42318",
+  },
+} as const;
