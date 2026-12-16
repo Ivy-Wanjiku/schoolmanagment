@@ -35,3 +35,16 @@ Terminal 2:
 
 Open http://localhost:3000 and log in as teacher, parent or learner (password demo12345).
 Before going live, move the login token from sessionStorage to an httpOnly cookie.
+
+## Deploying on Vercel
+
+1. Create a hosted PostgreSQL database (Neon or Supabase) and copy its connection URL.
+2. In **Project > Settings > Environment Variables**, add `SECRET_KEY`, `ALLOWED_HOSTS` (set to `.vercel.app`) and `DATABASE_URL` for **Production**.
+3. Redeploy the Vercel project.
+4. On your laptop, install the PostgreSQL driver, set the same `DATABASE_URL` in your terminal, then run:
+
+       pip install "psycopg[binary]"
+       python manage.py migrate
+       python manage.py createsuperuser
+
+**Never run `seed_demo` against the production database.** It creates accounts with a known password.
