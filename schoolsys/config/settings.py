@@ -53,21 +53,35 @@ TEMPLATES = [{
         "django.contrib.messages.context_processors.messages",
     ]},
 }]
-DATABASE_URL = os.getenv("DATABASE_URL")
+if "DATABASE_URL" not in os.environ:
+    raise ImproperlyConfigured("DATABASE_URL is not set.")
+
+DATABASE_URL = os.environ["DATABASE_URL"].strip().strip("\"'").strip()
 if not DATABASE_URL:
-    raise ImproperlyConfigured("DATABASE_URL must point to a PostgreSQL database.")
+    raise ImproperlyConfigured("DATABASE_URL is set but empty or contains only spaces.")
+
+if not DATABASE_URL.startswith(("postgresql://", "postgres://")):
+    raise ImproperlyConfigured(
+        "DATABASE_URL must start with 'postgresql://' or 'postgres://'; "
+        f"its first 10 characters are {DATABASE_URL[:10]!r}."
+    )
 
 parsed_database_url = urlparse(DATABASE_URL)
-if parsed_database_url.scheme not in {"postgres", "postgresql"}:
-    raise ImproperlyConfigured("DATABASE_URL must use the postgres:// or postgresql:// scheme.")
 database_host = parsed_database_url.hostname or ""
+if not database_host:
+    raise ImproperlyConfigured("DATABASE_URL has no host name after the '@'.")
+
+database_name = unquote(parsed_database_url.path.lstrip("/"))
+if not database_name:
+    raise ImproperlyConfigured("DATABASE_URL has no database name after the host.")
+
 database_options = {}
 if database_host not in {"localhost", "127.0.0.1"}:
     database_options["sslmode"] = "require"
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": unquote(parsed_database_url.path.lstrip("/")),
+        "NAME": database_name,
         "USER": unquote(parsed_database_url.username or ""),
         "PASSWORD": unquote(parsed_database_url.password or ""),
         "HOST": database_host,
