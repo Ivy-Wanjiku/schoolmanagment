@@ -1,6 +1,7 @@
 import os
 from urllib.parse import unquote, urlparse
 from pathlib import Path
+from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DEBUG = os.getenv("DEBUG", "0") == "1"
@@ -35,16 +36,19 @@ TEMPLATES = [{
         "django.contrib.messages.context_processors.messages",
     ]},
 }]
-# SQLite for local development; use DATABASE_URL for PostgreSQL deployments.
-DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3"}}
 DATABASE_URL = os.getenv("DATABASE_URL")
-if DATABASE_URL:
-    parsed_database_url = urlparse(DATABASE_URL)
-    database_host = parsed_database_url.hostname or ""
-    database_options = {}
-    if database_host not in {"localhost", "127.0.0.1"}:
-        database_options["sslmode"] = "require"
-    DATABASES["default"] = {
+if not DATABASE_URL:
+    raise ImproperlyConfigured("DATABASE_URL must point to a PostgreSQL database.")
+
+parsed_database_url = urlparse(DATABASE_URL)
+if parsed_database_url.scheme not in {"postgres", "postgresql"}:
+    raise ImproperlyConfigured("DATABASE_URL must use the postgres:// or postgresql:// scheme.")
+database_host = parsed_database_url.hostname or ""
+database_options = {}
+if database_host not in {"localhost", "127.0.0.1"}:
+    database_options["sslmode"] = "require"
+DATABASES = {
+    "default": {
         "ENGINE": "django.db.backends.postgresql",
         "NAME": unquote(parsed_database_url.path.lstrip("/")),
         "USER": unquote(parsed_database_url.username or ""),
@@ -54,6 +58,7 @@ if DATABASE_URL:
         "CONN_MAX_AGE": 60,
         "OPTIONS": database_options,
     }
+}
 AUTH_USER_MODEL = "school.User"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 STATIC_URL = "static/"

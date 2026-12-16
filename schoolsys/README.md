@@ -1,10 +1,13 @@
 # School system (backend)
 
-    pip install -r requirements.txt
-    export DEBUG=1
+Install PostgreSQL and create an empty database and database user first. Then, in
+PowerShell, set the connection URL for the current terminal (replace the values):
+
+    .\.venv\Scripts\Activate.ps1
+    $env:DATABASE_URL = "postgresql://USER:PASSWORD@localhost:5432/DATABASE"
+    $env:DEBUG = "1"
     python manage.py migrate
     python manage.py createsuperuser
-    python manage.py test school
     python manage.py runserver
 
 Add users (set their role), classrooms and learners at /admin/.
@@ -16,15 +19,15 @@ MPESA_CALLBACK_SECRET and MPESA_CALLBACK_URL (public HTTPS, ending /api/mpesa/ca
 It points at the sandbox until MPESA_BASE_URL is changed to the live address.
 
 Not done yet: Next.js frontend, recording canteen spending outside admin, a retry job for
-payments whose callback never arrives, PostgreSQL and deployment settings.
+payments whose callback never arrives.
 
 ## Web interface (login and assignments)
 
 Terminal 1:
 
-    export DEBUG=1
+    $env:DATABASE_URL = "postgresql://USER:PASSWORD@localhost:5432/DATABASE"
+    $env:DEBUG = "1"
     python manage.py migrate
-    python manage.py seed_demo
     python manage.py runserver
 
 Terminal 2:
@@ -33,7 +36,7 @@ Terminal 2:
     npm install
     npm run dev
 
-Open http://localhost:3000 and log in as teacher, parent or learner (password demo12345).
+Open http://localhost:3000 and log in with an account created in the PostgreSQL database.
 Before going live, move the login token from sessionStorage to an httpOnly cookie.
 
 ## Deploying on Vercel
@@ -41,10 +44,7 @@ Before going live, move the login token from sessionStorage to an httpOnly cooki
 1. Create a hosted PostgreSQL database (Neon or Supabase) and copy its connection URL.
 2. In **Project > Settings > Environment Variables**, add `SECRET_KEY`, `ALLOWED_HOSTS` (set to `.vercel.app`) and `DATABASE_URL` for **Production**.
 3. Redeploy the Vercel project.
-4. On your laptop, install the PostgreSQL driver, set the same `DATABASE_URL` in your terminal, then run:
+4. On your laptop, set the same `DATABASE_URL` in your terminal, then run:
 
-       pip install "psycopg[binary]"
        python manage.py migrate
        python manage.py createsuperuser
-
-**Never run `seed_demo` against the production database.** It creates accounts with a known password.
