@@ -30,13 +30,13 @@ const capabilities = [
   },
   {
     title: "Role-based access",
-    description: "Learners, parents, teachers and school administrators each use their own account.",
+    description: "Learners, parents, teachers and school staff each use their own account.",
     icon: ShieldCheck,
   },
 ];
 
 const steps = [
-  { title: "Register your school", description: "Share your school’s details with the Shule Connect team." },
+  { title: "Register your school", description: "Share your school’s details with the Shule Konnect team." },
   { title: "Set up your community", description: "Prepare classes and accounts for school staff, families and learners." },
   { title: "Sign in and get started", description: "Each person uses their account to access the parts of the portal they need." },
 ];
@@ -65,8 +65,8 @@ export default function AboutPage() {
             <h1>One portal for every school community.</h1>
           </div>
           <div className="about-lead">
-            <p>{school.tagline} {school.name} brings school communication and everyday learning administration together in a digital platform for multiple schools.</p>
-            <p>Each school has its own community, with access for administrators, teachers, parents and learners.</p>
+            <p>{school.tagline} {school.name} brings school communication and everyday learning tasks together in a digital platform for multiple schools.</p>
+            <p>Each school has its own community, with access for school staff, teachers, parents and learners.</p>
             <Link className="button button-primary" href="/contact">Register your school <ArrowRight size={16} /></Link>
           </div>
         </div>

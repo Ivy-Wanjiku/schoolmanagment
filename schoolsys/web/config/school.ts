@@ -1,7 +1,7 @@
 export const school = {
   // [Replace with school text] and approved school contacts before launch.
-  name: "Shule Connect",
-  shortName: "Shule Connect",
+  name: "Shule Konnect",
+  shortName: "Shule Konnect",
   tagline: "Parents, teachers and learners, connected.",
   logo: "",
   motto: "Learning today, leading tomorrow.",

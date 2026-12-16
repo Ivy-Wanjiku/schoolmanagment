@@ -3,8 +3,8 @@ import { ArrowRight, BookOpenCheck, Mail, MessageSquareText, Phone } from "lucid
 import { school } from "../../config/school";
 
 export default function ContactPage() {
-  const demoSubject = encodeURIComponent(`Shule Connect demo request`);
-  const demoBody = encodeURIComponent("Hello Shule Connect team,\n\nI would like to request a demonstration for our school.\n\nSchool name:\nYour name:\nPhone number:\n\nThank you.");
+  const demoSubject = encodeURIComponent(`Shule Konnect demo request`);
+  const demoBody = encodeURIComponent("Hello Shule Konnect team,\n\nI would like to request a demonstration for our school.\n\nSchool name:\nYour name:\nPhone number:\n\nThank you.");
 
   return <>
     <header className="site-header">
@@ -29,7 +29,7 @@ export default function ContactPage() {
             <h1>Let’s talk about your school.</h1>
           </div>
           <div className="contact-lead">
-            <p>Ask a question about Shule Connect or request a walkthrough for your school. Contact us by email or phone.</p>
+            <p>Ask a question about Shule Konnect or request a walkthrough for your school. Contact us by email or phone.</p>
             <a className="button button-primary" href={`mailto:${school.email}?subject=${demoSubject}&body=${demoBody}`}>
               <MessageSquareText size={18} /> Request a demo
             </a>

@@ -10,7 +10,7 @@ export function DemoContactForm() {
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const values = new FormData(event.currentTarget);
-    const subject = encodeURIComponent("Shule Connect demo request");
+    const subject = encodeURIComponent("Shule Konnect demo request");
     const body = encodeURIComponent(
       `School: ${values.get("school")}\nName: ${values.get("name")}\nEmail: ${values.get("email")}\nPhone: ${values.get("phone")}\n\n${values.get("message")}`,
     );

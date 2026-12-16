@@ -1,6 +1,11 @@
 import { ArrowRight, BookOpenCheck, ClipboardList, GraduationCap, Mail, Phone, Users } from "lucide-react";
+import { redirect } from "next/navigation";
 import { school } from "../config/school";
 import { DemoContactForm } from "./components/demo-contact-form";
+import { AuthModalController, AuthTrigger } from "./components/auth-forms";
+import { getCurrentUser } from "../lib/server-auth";
+import { dashboardRoutes } from "../lib/dashboard-routes";
+import { getPlatformAdminPath } from "../lib/platform-admin-path";
 
 const benefits = [
   { title: "Stay connected", text: "School updates and communication in one place.", icon: Users },
@@ -8,7 +13,9 @@ const benefits = [
   { title: "Simplify routines", text: "Bring everyday school information into one platform.", icon: ClipboardList },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const user = await getCurrentUser();
+  if (user) redirect(user.is_superuser ? `${getPlatformAdminPath()}/dashboard` : dashboardRoutes[user.role]);
   return <>
     <header className="site-header">
       <div className="container header-layout">
@@ -20,7 +27,8 @@ export default function Home() {
           <a href="#features">Features</a>
           <a href="#for-schools">For schools</a>
           <a href="#how-it-works">How it works</a>
-          <a className="button button-primary nav-login" href="/login">Log in <ArrowRight size={16} /></a>
+          <AuthTrigger mode="login" className="button button-primary nav-login">Log in <ArrowRight size={16} /></AuthTrigger>
+          <AuthTrigger mode="create" className="button button-outline nav-create">Create account</AuthTrigger>
         </nav>
       </div>
     </header>
@@ -33,8 +41,8 @@ export default function Home() {
             <h1>One platform that connects every school community.</h1>
             <p className="hero-lead">Parents, teachers and learners can stay connected to the everyday life of their school.</p>
             <div className="hero-actions">
-              <a className="button button-primary" href="/login">Find your school and log in <ArrowRight size={16} /></a>
-              <a className="button button-outline" href="#contact">Register your school</a>
+              <AuthTrigger mode="login" className="button button-primary">Find your school and log in <ArrowRight size={16} /></AuthTrigger>
+              <AuthTrigger mode="create" className="button button-outline">Register your school</AuthTrigger>
             </div>
           </div>
           <div className="platform-preview" aria-label="Example school portal summary">
@@ -92,7 +100,7 @@ export default function Home() {
         <div className="container home-cta-content">
           <div>
             <p className="eyebrow">CONTACT</p>
-            <h2>Want to learn more about Shule Connect?</h2>
+            <h2>Want to learn more about Shule Konnect?</h2>
           </div>
           <DemoContactForm />
         </div>
@@ -117,12 +125,13 @@ export default function Home() {
         </nav>
         <div className="footer-contact" aria-label="Platform contact details">
           <h2>Get in touch</h2>
-          <p>Questions about Shule Connect? Contact the team.</p>
+          <p>Questions about Shule Konnect? Contact the team.</p>
           <a href={`mailto:${school.email}`}><Mail size={17} />{school.email}</a>
           <a href={`tel:${school.phone.replaceAll(" ", "")}`}><Phone size={17} />{school.phone}</a>
         </div>
         <div className="footer-bottom"><span>© {new Date().getFullYear()} {school.name}</span><span>Parents, teachers and learners, connected.</span></div>
       </div>
     </footer>
+    <AuthModalController />
   </>;
 }
