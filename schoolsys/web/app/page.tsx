@@ -1,11 +1,7 @@
 import { ArrowRight, BookOpenCheck, ClipboardList, GraduationCap, Mail, Phone, Users } from "lucide-react";
-import { redirect } from "next/navigation";
 import { school } from "../config/school";
 import { DemoContactForm } from "./components/demo-contact-form";
 import { AuthModalController, AuthTrigger } from "./components/auth-forms";
-import { getCurrentUser } from "../lib/server-auth";
-import { dashboardRoutes } from "../lib/dashboard-routes";
-import { getPlatformAdminPath } from "../lib/platform-admin-path";
 
 const benefits = [
   { title: "Stay connected", text: "School updates and communication in one place.", icon: Users },
@@ -14,8 +10,6 @@ const benefits = [
 ];
 
 export default async function Home() {
-  const user = await getCurrentUser();
-  if (user) redirect(user.is_superuser ? `${getPlatformAdminPath()}/dashboard` : dashboardRoutes[user.role]);
   return <>
     <header className="site-header">
       <div className="container header-layout">
