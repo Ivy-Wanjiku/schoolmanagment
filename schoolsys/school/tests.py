@@ -239,6 +239,9 @@ class SessionLoginTests(APITestCase):
         self.assertTrue(cookie["secure"])
         self.assertTrue(cookie["httponly"])
         self.assertEqual(cookie["samesite"], "Lax")
+        self.assertEqual(cookie["path"], "/")
+        self.assertFalse(cookie["domain"])
+        self.assertEqual(self.client.get("/api/me/").status_code, 200)
 
     def test_remember_me_uses_fourteen_days_and_default_uses_browser_session(self):
         ordinary_client = APIClient()
@@ -338,6 +341,8 @@ class PlatformAdminTests(APITestCase):
         }, format="json")
         self.assertEqual(platform_login.status_code, 200)
         self.assertTrue(platform_login.cookies[settings.SESSION_COOKIE_NAME]["httponly"])
+        self.assertEqual(self.client.get("/api/me/").status_code, 200)
+        self.assertTrue(self.client.get("/api/me/").data["is_superuser"])
         self.assertEqual(self.client.get("/api/platform-admin/summary/").status_code, 200)
 
         self.client.logout()
