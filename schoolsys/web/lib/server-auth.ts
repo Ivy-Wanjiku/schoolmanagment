@@ -6,7 +6,10 @@ const API_TIMEOUT_MS = 5_000;
 async function getSessionJson<T>(endpoint: string): Promise<T | null> {
   try {
     const cookieHeader = (await headers()).get("cookie");
-    if (!cookieHeader) return null;
+    if (!cookieHeader) {
+      console.info("[server auth] No browser cookie was present.", { endpoint });
+      return null;
+    }
 
     const configuredApiUrl = process.env.API_URL?.trim();
     if (!configuredApiUrl) {
@@ -32,7 +35,14 @@ async function getSessionJson<T>(endpoint: string): Promise<T | null> {
       signal: AbortSignal.timeout(API_TIMEOUT_MS),
     });
     if (!response.ok) {
-      if (response.status === 401 || response.status === 403) return null;
+      if (response.status === 401 || response.status === 403) {
+        console.warn("[server auth] Django rejected the forwarded browser session.", {
+          endpoint,
+          status: response.status,
+          sessionCookiePresent: /(?:^|;\s*)sessionid=/.test(cookieHeader),
+        });
+        return null;
+      }
       if (response.status >= 500) {
         console.error("[server auth] Django API returned an error.", { endpoint, status: response.status });
       }
