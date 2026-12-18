@@ -4,6 +4,8 @@ import { school } from "../../config/school";
 import { LoginForm } from "../components/auth-forms";
 import { getCurrentUser } from "../../lib/server-auth";
 import { dashboardRoutes } from "../../lib/dashboard-routes";
+
+export const dynamic = "force-dynamic";
 import { getPlatformAdminPath } from "../../lib/platform-admin-path";
 
 export default async function Login() {
