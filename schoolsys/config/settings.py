@@ -14,10 +14,8 @@ if not ADMIN_PATH:
 ADMIN_PATH += "/"
 SECRET_KEY = os.getenv("SECRET_KEY") or ("dev-only-key" if DEBUG else None)
 ALLOWED_HOSTS = [host.strip() for host in os.getenv("ALLOWED_HOSTS", "").split(",") if host.strip()]
-# Vercel service bindings route server-side API calls through a per-deployment
-# hostname under this suffix. Django accepts leading-dot suffix entries.
-if not DEBUG:
-    ALLOWED_HOSTS.append(".services.vercel-infra.com")
+if os.getenv("VERCEL"):
+    ALLOWED_HOSTS.extend([".vercel.app", ".services.vercel-infra.com"])
 
 CSRF_TRUSTED_ORIGINS = [
     origin.strip()
